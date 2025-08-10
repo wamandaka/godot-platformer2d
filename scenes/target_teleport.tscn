@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://cdml7giwwj561"]
+
+[ext_resource type="Texture2D" uid="uid://cbeg4wolgy6ud" path="res://assets/sprites/portal.png" id="1_143mg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_am8qq"]
+atlas = ExtResource("1_143mg")
+region = Rect2(0, 0, 50, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xy5ir"]
+atlas = ExtResource("1_143mg")
+region = Rect2(50, 0, 50, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dcc0v"]
+atlas = ExtResource("1_143mg")
+region = Rect2(100, 0, 50, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3mkm"]
+atlas = ExtResource("1_143mg")
+region = Rect2(150, 0, 50, 200)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b8bmg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_am8qq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xy5ir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dcc0v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3mkm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sdtlw"]
+
+[node name="TargetTeleport" type="Area2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_b8bmg")
+autoplay = "default"
+frame_progress = 0.287153
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_sdtlw")

@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://bmbfyr5q86n5h"]
+
+[ext_resource type="Texture2D" uid="uid://d0vu538ty56ta" path="res://assets/sprites/tileset.png" id="1_oii8l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sy5e1"]
+size = Vector2(174, 150)
+
+[node name="Chest" type="Node2D"]
+scale = Vector2(0.1, 0.1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_oii8l")
+region_enabled = true
+region_rect = Rect2(309, 579, 189, 169)
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(3, 0)
+shape = SubResource("RectangleShape2D_sy5e1")
